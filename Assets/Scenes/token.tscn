@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://b46k3p84dv74k"]
+
+[ext_resource type="Texture2D" uid="uid://b5g8ygc58v5ql" path="res://Assets/Sprites/energy_cell.png" id="1_fl5cb"]
+[ext_resource type="Script" uid="uid://k7pwl53ogefv" path="res://Assets/Scripts/token.gd" id="1_gj2q3"]
+
+[sub_resource type="Gradient" id="Gradient_8wi1m"]
+offsets = PackedFloat32Array(0.26, 0.96)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gj2q3"]
+gradient = SubResource("Gradient_8wi1m")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.5)
+metadata/_snap_enabled = true
+
+[node name="Token" type="Node2D"]
+script = ExtResource("1_gj2q3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_fl5cb")
+
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+scale = Vector2(2.7561193, 2.4475121)
+color = Color(0.85249513, 0.59486085, 0, 1)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_gj2q3")
